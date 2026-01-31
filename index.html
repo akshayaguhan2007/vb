@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLib - Library Management System</title>
+    <meta name="description" content="Modern Library Management System built with HTML, CSS & JavaScript">
+    <meta name="author" content="SmartLib">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="sticky top-0 z-50 border-b border-border bg-card/95 backdrop-blur-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex h-16 items-center justify-between md:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group" onclick="showPage('home')">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105" style="background: var(--gradient-primary)">
+                        <i data-lucide="book-open" class="h-6 w-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-foreground" style="font-family: var(--font-display)">SmartLib</h1>
+                        <p class="hidden text-xs text-muted-foreground md:block">Library Management</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <a href="#" class="nav-link flex items-center gap-2 active" onclick="showPage('home')" data-page="home">
+                        <i data-lucide="home" class="h-4 w-4"></i>
+                        Home
+                    </a>
+                    <a href="#" class="nav-link flex items-center gap-2" onclick="showPage('catalog')" data-page="catalog">
+                        <i data-lucide="library" class="h-4 w-4"></i>
+                        Catalog
+                    </a>
+                    <a href="#" class="nav-link flex items-center gap-2" onclick="showPage('issue')" data-page="issue">
+                        <i data-lucide="book-plus" class="h-4 w-4"></i>
+                        Issue Book
+                    </a>
+                    <a href="#" class="nav-link flex items-center gap-2" onclick="showPage('return')" data-page="return">
+                        <i data-lucide="book-check" class="h-4 w-4"></i>
+                        Return Book
+                    </a>
+                    <a href="#" class="nav-link flex items-center gap-2" onclick="showPage('dashboard')" data-page="dashboard">
+                        <i data-lucide="bar-chart-3" class="h-4 w-4"></i>
+                        Dashboard
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button class="flex h-11 w-11 items-center justify-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground lg:hidden transition-colors" onclick="toggleMobileMenu()">
+                    <i data-lucide="menu" class="h-6 w-6" id="menu-icon"></i>
+                    <i data-lucide="x" class="h-6 w-6 hidden" id="close-icon"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <nav class="border-t border-border py-4 lg:hidden animate-fade-in hidden" id="mobile-menu">
+                <div class="flex flex-col gap-1">
+                    <a href="#" class="flex items-center gap-3 rounded-xl px-4 py-3.5 text-sm font-medium transition-all bg-primary text-primary-foreground" onclick="showPage('home'); toggleMobileMenu()" data-page="home">
+                        <i data-lucide="home" class="h-5 w-5"></i>
+                        Home
+                    </a>
+                    <a href="#" class="flex items-center gap-3 rounded-xl px-4 py-3.5 text-sm font-medium transition-all text-muted-foreground hover:bg-muted hover:text-foreground" onclick="showPage('catalog'); toggleMobileMenu()" data-page="catalog">
+                        <i data-lucide="library" class="h-5 w-5"></i>
+                        Catalog
+                    </a>
+                    <a href="#" class="flex items-center gap-3 rounded-xl px-4 py-3.5 text-sm font-medium transition-all text-muted-foreground hover:bg-muted hover:text-foreground" onclick="showPage('issue'); toggleMobileMenu()" data-page="issue">
+                        <i data-lucide="book-plus" class="h-5 w-5"></i>
+                        Issue Book
+                    </a>
+                    <a href="#" class="flex items-center gap-3 rounded-xl px-4 py-3.5 text-sm font-medium transition-all text-muted-foreground hover:bg-muted hover:text-foreground" onclick="showPage('return'); toggleMobileMenu()" data-page="return">
+                        <i data-lucide="book-check" class="h-5 w-5"></i>
+                        Return Book
+                    </a>
+                    <a href="#" class="flex items-center gap-3 rounded-xl px-4 py-3.5 text-sm font-medium transition-all text-muted-foreground hover:bg-muted hover:text-foreground" onclick="showPage('dashboard'); toggleMobileMenu()" data-page="dashboard">
+                        <i data-lucide="bar-chart-3" class="h-5 w-5"></i>
+                        Dashboard
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+        <!-- Home Page -->
+        <div id="home-page" class="page active">
+            <div class="min-h-screen">
+                <!-- Hero Section -->
+                <section class="hero-gradient relative py-20 md:py-32">
+                    <div class="container relative z-10 mx-auto px-4">
+                        <div class="mx-auto max-w-4xl text-center">
+                            <div class="mb-6 inline-flex items-center gap-2 rounded-full bg-white/20 px-4 py-2 text-sm font-medium text-white backdrop-blur-sm">
+                                <i data-lucide="sparkles" class="h-4 w-4"></i>
+                                Smart Library Management System
+                            </div>
+                            
+                            <h1 class="mb-6 text-4xl font-bold text-white md:text-6xl lg:text-7xl animate-fade-in" style="font-family: var(--font-display)">
+                                Your Gateway to
+                                <span class="block" style="color: hsl(45 95% 55%)">Endless Knowledge</span>
+                            </h1>
+                            
+                            <p class="mx-auto mb-10 max-w-2xl text-lg text-white/85 md:text-xl animate-slide-up">
+                                Discover, borrow, and manage books with our modern library system.
+                                Search thousands of titles, issue books instantly, and track your reading journey.
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-slide-up" style="animation-delay: 0.2s">
+                                <button onclick="showPage('catalog')" class="btn-accent w-full sm:w-auto">
+                                    Browse Catalog
+                                    <i data-lucide="arrow-right" class="h-5 w-5"></i>
+                                </button>
+                                <button onclick="showPage('issue')" class="btn-secondary w-full sm:w-auto border-white text-white hover:bg-white hover:text-primary">
+                                    Issue a Book
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Stats -->
+                        <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-4xl mx-auto animate-slide-up" style="animation-delay: 0.3s">
+                            <div class="stat-card">
+                                <i data-lucide="book-open" class="h-8 w-8 mx-auto mb-3 text-white/90"></i>
+                                <p class="text-3xl font-bold text-white md:text-4xl" id="total-books-stat">0</p>
+                                <p class="text-sm text-white/70">Total Books</p>
+                            </div>
+                            <div class="stat-card">
+                                <i data-lucide="search" class="h-8 w-8 mx-auto mb-3 text-white/90"></i>
+                                <p class="text-3xl font-bold text-white md:text-4xl" id="available-books-stat">0</p>
+                                <p class="text-sm text-white/70">Available</p>
+                            </div>
+                            <div class="stat-card">
+                                <i data-lucide="users" class="h-8 w-8 mx-auto mb-3 text-white/90"></i>
+                                <p class="text-3xl font-bold text-white md:text-4xl" id="issued-books-stat">0</p>
+                                <p class="text-sm text-white/70">Currently Issued</p>
+                            </div>
+                            <div class="stat-card">
+                                <i data-lucide="clock" class="h-8 w-8 mx-auto mb-3 text-white/90"></i>
+                                <p class="text-3xl font-bold text-white md:text-4xl" id="overdue-books-stat">0</p>
+                                <p class="text-sm text-white/70">Overdue</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Features Section -->
+                <section class="py-20 md:py-28">
+                    <div class="container mx-auto px-4">
+                        <div class="text-center mb-14">
+                            <h2 class="text-3xl md:text-5xl font-bold text-foreground mb-4" style="font-family: var(--font-display)">
+                                Everything You Need
+                            </h2>
+                            <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+                                A complete library management solution with powerful features
+                            </p>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-8">
+                            <div class="book-card text-center group">
+                                <div class="mb-6 mx-auto w-16 h-16 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-110" style="background: var(--gradient-primary)">
+                                    <i data-lucide="search" class="h-8 w-8 text-white"></i>
+                                </div>
+                                <h3 class="text-xl font-bold mb-3" style="font-family: var(--font-display)">
+                                    Smart Search
+                                </h3>
+                                <p class="text-muted-foreground">
+                                    Find books instantly by title, author, or category with our powerful search engine.
+                                </p>
+                            </div>
+
+                            <div class="book-card text-center group">
+                                <div class="mb-6 mx-auto w-16 h-16 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-110" style="background: var(--gradient-secondary)">
+                                    <i data-lucide="clock" class="h-8 w-8 text-white"></i>
+                                </div>
+                                <h3 class="text-xl font-bold mb-3" style="font-family: var(--font-display)">
+                                    Quick Issue & Return
+                                </h3>
+                                <p class="text-muted-foreground">
+                                    Issue and return books in seconds with our streamlined forms and validation.
+                                </p>
+                            </div>
+
+                            <div class="book-card text-center group">
+                                <div class="mb-6 mx-auto w-16 h-16 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-110" style="background: var(--gradient-gold)">
+                                    <i data-lucide="shield" class="h-8 w-8 text-foreground"></i>
+                                </div>
+                                <h3 class="text-xl font-bold mb-3" style="font-family: var(--font-display)">
+                                    Track Everything
+                                </h3>
+                                <p class="text-muted-foreground">
+                                    Monitor all transactions, due dates, and book conditions in real-time.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CTA Section -->
+                <section class="py-16 md:py-20" style="background: linear-gradient(180deg, hsl(var(--muted)) 0%, hsl(var(--background)) 100%)">
+                    <div class="container mx-auto px-4 text-center">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-6" style="font-family: var(--font-display)">
+                            Ready to Get Started?
+                        </h2>
+                        <p class="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
+                            Explore our extensive catalog or issue a book right now.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                            <button onclick="showPage('catalog')" class="btn-primary w-full sm:w-auto">
+                                <i data-lucide="book-open" class="h-5 w-5"></i>
+                                View Catalog
+                            </button>
+                            <button onclick="showPage('dashboard')" class="btn-secondary w-full sm:w-auto">
+                                View Dashboard
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Catalog Page -->
+        <div id="catalog-page" class="page">
+            <div class="min-h-screen pb-16">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div class="container mx-auto px-4">
+                        <h1 class="text-4xl md:text-5xl font-bold text-foreground mb-4" style="font-family: var(--font-display)">
+                            Book Catalog
+                        </h1>
+                        <p class="text-lg text-muted-foreground max-w-xl mx-auto">
+                            Browse our extensive collection of books across various categories
+                        </p>
+                    </div>
+                </div>
+
+                <div class="container mx-auto px-4 -mt-6">
+                    <!-- Search and Filter -->
+                    <div class="mb-8 space-y-4">
+                        <!-- Search Bar -->
+                        <div class="relative mx-auto max-w-2xl">
+                            <i data-lucide="search" class="absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground"></i>
+                            <input type="text" placeholder="Search by book name or author..." id="search-input" class="search-input">
+                        </div>
+
+                        <!-- Filter Toggle (Mobile) -->
+                        <button onclick="toggleFilters()" class="md:hidden mx-auto flex items-center gap-2 text-sm font-medium text-primary">
+                            <i data-lucide="filter" class="h-4 w-4"></i>
+                            <span id="filter-toggle-text">Show Filters</span>
+                        </button>
+
+                        <!-- Category Filters -->
+                        <div class="flex flex-wrap justify-center gap-2 hidden md:flex" id="category-filters">
+                            <!-- Categories will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Results summary -->
+                    <div class="mb-6 flex items-center justify-between">
+                        <p class="text-sm text-muted-foreground">
+                            Showing <span class="font-semibold text-foreground" id="filtered-count">0</span> books
+                            <span id="category-filter-text"></span>
+                        </p>
+                        <p class="text-sm text-muted-foreground">
+                            <span class="font-semibold text-success" id="available-count">0</span> available
+                        </p>
+                    </div>
+
+                    <!-- Book Grid -->
+                    <div id="books-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                        <!-- Books will be populated by JavaScript -->
+                    </div>
+
+                    <!-- No results -->
+                    <div id="no-results" class="py-20 text-center hidden">
+                        <div class="mb-4 text-6xl">📚</div>
+                        <p class="text-xl font-medium text-foreground mb-2">No books found</p>
+                        <p class="text-muted-foreground mb-6">Try adjusting your search or filter criteria</p>
+                        <button onclick="clearFilters()" class="btn-secondary">
+                            Clear all filters
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Issue Page -->
+        <div id="issue-page" class="page">
+            <div class="min-h-screen pb-16">
+                <div class="page-header">
+                    <div class="container mx-auto px-4">
+                        <h1 class="text-4xl md:text-5xl font-bold text-foreground mb-4" style="font-family: var(--font-display)">
+                            Issue a Book
+                        </h1>
+                        <p class="text-lg text-muted-foreground max-w-xl mx-auto">
+                            Fill in the student and book details to issue a book
+                        </p>
+                    </div>
+                </div>
+
+                <div class="container mx-auto px-4">
+                    <div class="mx-auto max-w-2xl">
+                        <button onclick="showPage('catalog')" class="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline mb-6">
+                            <i data-lucide="arrow-left" class="h-4 w-4"></i>
+                            Back to Catalog
+                        </button>
+
+                        <!-- Success Message -->
+                        <div id="issue-success" class="mx-auto max-w-md text-center py-12 animate-scale-in hidden">
+                            <div class="mb-6 inline-flex h-24 w-24 items-center justify-center rounded-full" style="background: linear-gradient(135deg, hsl(var(--success) / 0.2), hsl(var(--success) / 0.1))">
+                                <i data-lucide="check-circle" class="h-12 w-12 text-success"></i>
+                            </div>
+                            <h2 class="mb-4 text-3xl font-bold text-foreground" style="font-family: var(--font-display)">
+                                Book Issued Successfully!
+                            </h2>
+                            <p class="text-lg text-muted-foreground mb-2">
+                                <strong class="text-foreground" id="issued-book-name"></strong>
+                            </p>
+                            <p class="text-muted-foreground mb-6">
+                                has been issued to <strong class="text-foreground" id="issued-student-name"></strong>
+                            </p>
+                            <div class="inline-flex items-center gap-2 rounded-full bg-warning/10 px-4 py-2 text-sm font-medium text-warning mb-8">
+                                <i data-lucide="alert-circle" class="h-4 w-4"></i>
+                                Return by <span id="return-by-date"></span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                                <button onclick="resetIssueForm()" class="btn-primary">
+                                    <i data-lucide="book-plus" class="h-5 w-5"></i>
+                                    Issue Another Book
+                                </button>
+                                <button onclick="showPage('catalog')" class="btn-secondary">
+                                    Back to Catalog
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Issue Form -->
+                        <form id="issue-form" class="space-y-6 rounded-2xl bg-card border border-border p-6 shadow-lg md:p-8">
+                            <div class="flex items-center gap-3 pb-4 border-b border-border">
+                                <div class="flex h-12 w-12 items-center justify-center rounded-xl" style="background: var(--gradient-primary)">
+                                    <i data-lucide="book-plus" class="h-6 w-6 text-white"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-xl font-bold" style="font-family: var(--font-display)">Issue Form</h2>
+                                    <p class="text-sm text-muted-foreground">All fields are required</p>
+                                </div>
+                            </div>
+
+                            <!-- Student Name -->
+                            <div>
+                                <label for="student-name" class="form-label">Student Name</label>
+                                <input type="text" id="student-name" name="studentName" class="form-input" placeholder="Enter student's full name">
+                                <p class="mt-2 flex items-center gap-1.5 text-sm text-destructive hidden" id="student-name-error">
+                                    <i data-lucide="alert-circle" class="h-4 w-4"></i>
+                                    <span></span>
+                                </p>
+                            </div>
+
+                            <!-- Register Number -->
+                            <div>
+                                <label for="register-number" class="form-label">Register Number</label>
+                                <input type="text" id="register-number" name="registerNumber" class="form-input" placeholder="e.g., REG2024001">
+                                <p class="mt-2 flex items-center gap-1.5 text-sm text-destructive hidden" id="register-number-error">
+                                    <i data-lucide="alert-circle" class="h-4 w-4"></i>
+                                    <span></span>
+                                </p>
+                            </div>
+
+                            <!-- Book Selection -->
+                            <div>
+                                <label for="book-select" class="form-label">Select Book</label>
+                                <select id="book-select" name="bookId" class="form-input">
+                                    <option value="">Choose a book...</option>
+                                </select>
+                                <p class="mt-2 flex items-center gap-1.5 text-sm text-destructive hidden" id="book-select-error">
+                                    <i data-lucide="alert-circle" class="h-4 w-4"></i>
+                                    <span></span>
+                                </p>
+                                <p class="mt-2 text-sm text-warning hidden" id="no-books-warning">No books currently available for issue</p>
+                            </div>
+
+                            <!-- Dates -->
+                            <div class="grid gap-6 sm:grid-cols-2">
+                                <div>
+                                    <label for="issue-date" class="form-label">Issue Date</label>
+                                    <input type="date" id="issue-date" name="issueDate" class="form-input">
+                                    <p class="mt-2 flex items-center gap-1.5 text-sm text-destructive hidden" id="issue-date-error">
+                                        <i data-lucide="alert-circle" class="h-4 w-4"></i>
+                                        <span></span>
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <label for="return-date" class="form-label">Expected Return Date</label>
+                                    <input type="date" id="return-date" name="returnDate" class="form-input">
+                                    <p class="mt-2 flex items-center gap-1.5 text-sm text-destructive hidden" id="return-date-error">
+                                        <i data-lucide="alert-circle" class="h-4 w-4"></i>
+                                        <span></span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn-primary w-full" id="issue-submit-btn">
+                                <i data-lucide="book-plus" class="h-5 w-5"></i>
+                                Issue Book
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Return Page -->
+        <div id="return-page" class="page">
+            <div class="min-h-screen pb-16">
+                <div class="page-header">
+                    <div class="container mx-auto px-4">
+                        <h1 class="text-4xl md:text-5xl font-bold text-foreground mb-4" style="font-family: var(--font-display)">
+                            Return a Book
+                        </h1>
+                        <p class="text-lg text-muted-foreground max-w-xl mx-auto">
+                            Search for the issued book and process the return
+                        </p>
+                    </div>
+                </div>
+
+                <div class="container mx-auto px-4">
+                    <div class="mx-auto max-w-3xl">
+                        <button onclick="showPage('catalog')" class="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline mb-6">
+                            <i data-lucide="arrow-left" class="h-4 w-4"></i>
+                            Back to Catalog
+                        </button>
+
+                        <!-- Success Message -->
+                        <div id="return-success" class="mx-auto max-w-md text-center py-12 animate-scale-in hidden">
+                            <div class="mb-6 inline-flex h-24 w-24 items-center justify-center rounded-full" style="background: linear-gradient(135deg, hsl(var(--success) / 0.2), hsl(var(--success) / 0.1))">
+                                <i data-lucide="check-circle" class="h-12 w-12 text-success"></i>
+                            </div>
+                            <h2 class="mb-4 text-3xl font-bold text-foreground" style="font-family: var(--font-display)">
+                                Book Returned Successfully!
+                            </h2>
+                            <p class="text-lg text-muted-foreground mb-2">
+                                <strong class="text-foreground" id="returned-book-name"></strong>
+                            </p>
+                            <p class="text-muted-foreground mb-2">
+                                returned by <strong class="text-foreground" id="returned-student-name"></strong>
+                            </p>
+                            <p class="text-sm text-muted-foreground mb-8">
+                                Condition: <span class="font-medium text-foreground" id="returned-condition"></span>
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                                <button onclick="resetReturnForm()" class="btn-primary">
+                                    <i data-lucide="book-check" class="h-5 w-5"></i>
+                                    Return Another Book
+                                </button>
+                                <button onclick="showPage('dashboard')" class="btn-secondary">
+                                    View Dashboard
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Search Section -->
+                        <div id="return-search-section" class="rounded-2xl bg-card border border-border p-6 shadow-lg mb-6">
+                            <div class="flex items-center gap-3 pb-4 border-b border-border mb-6">
+                                <div class="flex h-12 w-12 items-center justify-center rounded-xl" style="background: var(--gradient-secondary)">
+                                    <i data-lucide="search" class="h-6 w-6 text-white"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-xl font-bold" style="font-family: var(--font-display)">Find Issued Book</h2>
+                                    <p class="text-sm text-muted-foreground">Search by student name, register number, or book ID</p>
+                                </div>
+                            </div>
+
+                            <div class="relative mb-4">
+                                <i data-lucide="search" class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground"></i>
+                                <input type="text" placeholder="Search issued books..." id="return-search-input" class="form-input pl-12">
+                            </div>
+
+                            <div id="issued-books-list" class="space-y-3 max-h-64 overflow-y-auto">
+                                <!-- Issued books will be populated by JavaScript -->
+                            </div>
+
+                            <div id="no-issued-books" class="text-center py-8 text-muted-foreground hidden">
+                                No books currently issued
+                            </div>
+                        </div>
+
+                        <!-- Return Form -->
+                        <form id="return-form" class="rounded-2xl bg-card border border-border p-6 shadow-lg animate-slide-up hidden">
+                            <div class="flex items-center gap-3 pb-4 border-b border-border mb-6">
+                                <div class="flex h-12 w-12 items-center justify-center rounded-xl" style="background: var(--gradient-gold)">
+                                    <i data-lucide="book-check" class="h-6 w-6 text-foreground"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-xl font-bold" style="font-family: var(--font-display)">Return Details</h2>
+                                    <p class="text-sm text-muted-foreground">Complete the return process</p>
+                                </div>
+                            </div>
+
+                            <!-- Selected Book Info -->
+                            <div id="selected-book-info" class="rounded-xl bg-muted/50 p-4 mb-6">
+                                <!-- Book info will be populated by JavaScript -->
+                            </div>
+
+                            <!-- Return Date -->
+                            <div class="mb-6">
+                                <label for="actual-return-date" class="form-label">Actual Return Date</label>
+                                <input type="date" id="actual-return-date" class="form-input">
+                                <p class="mt-2 flex items-center gap-1.5 text-sm text-destructive hidden" id="actual-return-date-error">
+                                    <i data-lucide="alert-circle" class="h-4 w-4"></i>
+                                    <span></span>
+                                </p>
+                            </div>
+
+                            <!-- Book Condition -->
+                            <div class="mb-6">
+                                <label class="form-label">Book Condition</label>
+                                <div class="grid grid-cols-2 gap-3" id="condition-options">
+                                    <!-- Condition options will be populated by JavaScript -->
+                                </div>
+                                <p class="mt-2 flex items-center gap-1.5 text-sm text-destructive hidden" id="condition-error">
+                                    <i data-lucide="alert-circle" class="h-4 w-4"></i>
+                                    <span></span>
+                                </p>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn-coral w-full">
+                                <i data-lucide="book-check" class="h-5 w-5"></i>
+                                Process Return
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page">
+            <div class="min-h-screen pb-16">
+                <div class="page-header">
+                    <div class="container mx-auto px-4">
+                        <h1 class="text-4xl md:text-5xl font-bold text-foreground mb-4" style="font-family: var(--font-display)">
+                            Dashboard
+                        </h1>
+                        <p class="text-lg text-muted-foreground max-w-xl mx-auto">
+                            Overview of library statistics and recent activity
+                        </p>
+                    </div>
+                </div>
+
+                <div class="container mx-auto px-4">
+                    <!-- Stats Grid -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-10">
+                        <div class="book-card">
+                            <div class="flex items-center gap-4">
+                                <div class="flex h-14 w-14 items-center justify-center rounded-2xl" style="background: var(--gradient-primary)">
+                                    <i data-lucide="book-open" class="h-7 w-7 text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="text-3xl font-bold text-foreground" id="dashboard-total-books">0</p>
+                                    <p class="text-sm text-muted-foreground">Total Books</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="book-card">
+                            <div class="flex items-center gap-4">
+                                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-success/10">
+                                    <i data-lucide="check-circle" class="h-7 w-7 text-success"></i>
+                                </div>
+                                <div>
+                                    <p class="text-3xl font-bold text-foreground" id="dashboard-available-books">0</p>
+                                    <p class="text-sm text-muted-foreground">Available</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="book-card">
+                            <div class="flex items-center gap-4">
+                                <div class="flex h-14 w-14 items-center justify-center rounded-2xl" style="background: var(--gradient-secondary)">
+                                    <i data-lucide="users" class="h-7 w-7 text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="text-3xl font-bold text-foreground" id="dashboard-issued-books">0</p>
+                                    <p class="text-sm text-muted-foreground">Currently Issued</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="book-card">
+                            <div class="flex items-center gap-4">
+                                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-destructive/10">
+                                    <i data-lucide="alert-triangle" class="h-7 w-7 text-destructive"></i>
+                                </div>
+                                <div>
+                                    <p class="text-3xl font-bold text-foreground" id="dashboard-overdue-books">0</p>
+                                    <p class="text-sm text-muted-foreground">Overdue</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid lg:grid-cols-2 gap-6 mb-10">
+                        <!-- Currently Issued Books -->
+                        <div class="rounded-2xl bg-card border border-border p-6 shadow-lg">
+                            <div class="flex items-center justify-between mb-6">
+                                <h2 class="text-xl font-bold" style="font-family: var(--font-display)">
+                                    Currently Issued
+                                </h2>
+                                <span class="text-sm text-muted-foreground" id="active-issues-count">0 books</span>
+                            </div>
+
+                            <div id="active-issues-list" class="space-y-4 max-h-80 overflow-y-auto">
+                                <!-- Active issues will be populated by JavaScript -->
+                            </div>
+
+                            <div id="no-active-issues" class="text-center py-8 text-muted-foreground hidden">
+                                No books currently issued
+                            </div>
+                        </div>
+
+                        <!-- Recent Returns -->
+                        <div class="rounded-2xl bg-card border border-border p-6 shadow-lg">
+                            <div class="flex items-center justify-between mb-6">
+                                <h2 class="text-xl font-bold" style="font-family: var(--font-display)">
+                                    Recent Returns
+                                </h2>
+                                <span class="text-sm text-muted-foreground" id="returned-books-count">0 total</span>
+                            </div>
+
+                            <div id="returned-books-list" class="space-y-4 max-h-80 overflow-y-auto">
+                                <!-- Returned books will be populated by JavaScript -->
+                            </div>
+
+                            <div id="no-returned-books" class="text-center py-8 text-muted-foreground hidden">
+                                No returns yet
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category Distribution -->
+                    <div class="rounded-2xl bg-card border border-border p-6 shadow-lg">
+                        <div class="flex items-center gap-3 mb-6">
+                            <i data-lucide="trending-up" class="h-6 w-6 text-primary"></i>
+                            <h2 class="text-xl font-bold" style="font-family: var(--font-display)">
+                                Books by Category
+                            </h2>
+                        </div>
+
+                        <div id="category-stats" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <!-- Category stats will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-border bg-card py-12 mt-auto">
+        <div class="container mx-auto px-4">
+            <div class="grid gap-10 md:grid-cols-4">
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <div class="mb-4 flex items-center gap-3">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl" style="background: var(--gradient-primary)">
+                            <i data-lucide="book-open" class="h-6 w-6 text-white"></i>
+                        </div>
+                        <span class="text-2xl font-bold" style="font-family: var(--font-display)">
+                            SmartLib
+                        </span>
+                    </div>
+                    <p class="text-muted-foreground max-w-md mb-6">
+                        Your modern library management solution. Making book discovery and borrowing seamless for everyone.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#" class="flex h-10 w-10 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground">
+                            <i data-lucide="facebook" class="h-5 w-5"></i>
+                        </a>
+                        <a href="#" class="flex h-10 w-10 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground">
+                            <i data-lucide="twitter" class="h-5 w-5"></i>
+                        </a>
+                        <a href="#" class="flex h-10 w-10 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground">
+                            <i data-lucide="instagram" class="h-5 w-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="mb-4 text-lg font-bold text-foreground" style="font-family: var(--font-display)">
+                        Quick Links
+                    </h4>
+                    <ul class="space-y-3 text-sm">
+                        <li>
+                            <a href="#" onclick="showPage('catalog')" class="text-muted-foreground transition-colors hover:text-primary">
+                                Book Catalog
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="showPage('issue')" class="text-muted-foreground transition-colors hover:text-primary">
+                                Issue Book
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="showPage('return')" class="text-muted-foreground transition-colors hover:text-primary">
+                                Return Book
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="showPage('dashboard')" class="text-muted-foreground transition-colors hover:text-primary">
+                                Dashboard
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="mb-4 text-lg font-bold text-foreground" style="font-family: var(--font-display)">
+                        Contact Us
+                    </h4>
+                    <ul class="space-y-3 text-sm text-muted-foreground">
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="map-pin" class="h-4 w-4 text-primary"></i>
+                            123 Library Street, Academic City
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="h-4 w-4 text-primary"></i>
+                            (123) 456-7890
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="h-4 w-4 text-primary"></i>
+                            library@smartlib.edu
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-10 border-t border-border pt-8 text-center">
+                <p class="text-sm text-muted-foreground">
+                    © <span id="current-year"></span> SmartLib. Modern Library Management System built with HTML, CSS & JavaScript. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Book Modal -->
+    <div id="book-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-foreground/60 backdrop-blur-sm animate-fade-in" onclick="closeBookModal()"></div>
+
+        <!-- Modal -->
+        <div class="relative w-full max-w-2xl rounded-3xl bg-card p-6 shadow-2xl animate-scale-in md:p-8 border border-border">
+            <!-- Close button -->
+            <button onclick="closeBookModal()" class="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground transition-all hover:bg-muted hover:text-foreground">
+                <i data-lucide="x" class="h-5 w-5"></i>
+            </button>
+
+            <div class="flex flex-col gap-6 md:flex-row">
+                <!-- Book cover placeholder -->
+                <div class="flex h-52 w-full shrink-0 items-center justify-center rounded-2xl md:h-72 md:w-52" style="background: linear-gradient(135deg, hsl(var(--primary) / 0.15), hsl(var(--accent) / 0.2))">
+                    <i data-lucide="book-open" class="h-20 w-20 text-primary/50"></i>
+                </div>
+
+                <!-- Book details -->
+                <div class="flex-1">
+                    <div class="mb-4 flex flex-wrap items-center gap-2" id="modal-badges">
+                        <!-- Badges will be populated by JavaScript -->
+                    </div>
+
+                    <h2 class="mb-5 text-2xl font-bold text-foreground md:text-3xl" style="font-family: var(--font-display)" id="modal-book-title">
+                        <!-- Title will be populated by JavaScript -->
+                    </h2>
+
+                    <div class="space-y-3.5 text-sm" id="modal-book-details">
+                        <!-- Details will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="mt-6 rounded-xl bg-muted/50 p-5">
+                <div class="mb-3 flex items-center gap-2">
+                    <i data-lucide="file-text" class="h-4 w-4 text-primary"></i>
+                    <p class="text-sm font-bold text-foreground">Description</p>
+                </div>
+                <p class="text-sm leading-relaxed text-muted-foreground" id="modal-book-description">
+                    <!-- Description will be populated by JavaScript -->
+                </p>
+            </div>
+
+            <!-- Actions -->
+            <div class="mt-6 flex flex-col gap-3 sm:flex-row" id="modal-actions">
+                <!-- Actions will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+    </script>
+</body>
+</html>
